@@ -11,7 +11,7 @@
     "test": "playwright test"
   },
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0"

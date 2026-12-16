@@ -4,7 +4,7 @@
 
 ## เริ่มใช้งาน
 
-ต้องใช้ Node.js 20 ขึ้นไป ตัวเว็บไซต์ไม่มี runtime dependency
+ใช้ Node.js 22.x ให้ตรงกับ Vercel ตัวเว็บไซต์ไม่มี runtime dependency
 
 ```sh
 npm ci
@@ -24,7 +24,24 @@ npm run build
 - Build command: `npm run build`
 - Publish directory: `dist`
 - ไม่ต้องตั้งค่า environment variable หรือเชื่อมต่อฐานข้อมูล
-- โปรเจกต์นี้ยังไม่ได้ตั้งค่า production deployment
+
+### Vercel: Preprod และ Prod
+
+ใช้โปรเจกต์ `bnitheworld` ในทีม `Abhisak` (`abhisak-c`) เชื่อมกับ repo นี้
+
+| สภาพแวดล้อม | Branch | Vercel target | URL ประจำ |
+| --- | --- | --- | --- |
+| Preprod | `preprod` | Preview | https://bnitheworld-preprod.vercel.app |
+| Prod | `main` | Production | https://bnitheworld.vercel.app |
+
+- Push ไป `preprod` เพื่อทดสอบก่อนขึ้นจริง URL ของ Preprod ผูกกับ branch นี้
+- เมื่อทดสอบผ่าน ให้เปิด PR จาก `preprod` ไป `main` และ merge เพื่อ deploy Prod
+- Branch อื่นได้รับ Preview URL ของตัวเองตาม Vercel Git integration
+- ใช้ `vercel.json` สำหรับ build settings และ Node.js 22.x ในทั้งสองสภาพแวดล้อม
+- Deployment Protection ใช้ค่าเริ่มต้นของทีม; Preview อาจต้องเข้าสู่ระบบ Vercel
+- `.vercel/` และ `.env*` เป็นข้อมูลเฉพาะเครื่องและไม่ถูก commit
+
+[เปิด Vercel Dashboard](https://vercel.com/abhisak-c/bnitheworld)
 
 ## ทดสอบ
 
